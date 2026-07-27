@@ -1,0 +1,15 @@
+$kind: http-request
+name: GET Health Check (_dash-layout)
+method: GET
+url: 'http://127.0.0.1:8050/_dash-layout'
+order: 2000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status code is 200', function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test('Response time is acceptable', function () {
+        pm.expect(pm.response.responseTime).to.be.below(3000);
+      });

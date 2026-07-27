@@ -1,0 +1,83 @@
+﻿$kind: http-request
+name: POST Dash Update Component
+method: POST
+url: 'http://127.0.0.1:8050/_dash-update-component'
+order: 845929510865284
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "output": "seg-kpi-n.children",
+      "outputs": [
+        {"id": "seg-kpi-n", "property": "children"},
+        {"id": "seg-kpi-conv", "property": "children"},
+        {"id": "seg-kpi-dom", "property": "children"},
+        {"id": "seg-kpi-best", "property": "children"},
+        {"id": "seg-scatter", "property": "figure"},
+        {"id": "seg-pie", "property": "figure"},
+        {"id": "seg-profile-cards", "property": "children"},
+        {"id": "seg-f-summary", "property": "children"}
+      ],
+      "inputs": [
+        {"id": "seg-f-age", "property": "value", "value": [18, 95]},
+        {"id": "seg-f-balance", "property": "value", "value": [-8019, 102127]},
+        {"id": "seg-f-job", "property": "value", "value": null},
+        {"id": "seg-f-marital", "property": "value", "value": null},
+        {"id": "seg-f-education", "property": "value", "value": null},
+        {"id": "seg-f-housing", "property": "value", "value": "all"},
+        {"id": "seg-f-loan", "property": "value", "value": "all"},
+        {"id": "seg-f-cluster", "property": "value", "value": null},
+        {"id": "seg-f-month", "property": "value", "value": null},
+        {"id": "seg-f-contact", "property": "value", "value": null},
+        {"id": "seg-f-poutcome", "property": "value", "value": null}
+      ],
+      "changedPropIds": ["seg-f-age.value"],
+      "state": []
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // 1. Status code is 200
+      pm.test('Status code is 200', function () {
+        pm.response.to.have.status(200);
+      });
+
+      // 2. Response time is acceptable for a callback update
+      pm.test('Response time is below 3000ms', function () {
+        pm.expect(pm.response.responseTime).to.be.below(3000);
+      });
+
+      // 3. Response is valid JSON
+      pm.test('Response is valid JSON', function () {
+        pm.response.to.be.json;
+      });
+
+      // 4. Response body contains "multi" key (Dash multi-output format)
+      pm.test('Response body has "multi" key', function () {
+        const json = pm.response.json();
+        pm.expect(json).to.have.property('multi');
+      });
+
+      // 5. "response" object is present
+      pm.test('Response contains output object', function () {
+        const json = pm.response.json();
+        pm.expect(json).to.have.property('response');
+        pm.expect(json.response).to.be.an('object');
+      });
+
+      // 6. KPI value for "seg-kpi-n" is present in the response
+      pm.test('KPI output "seg-kpi-n" is present', function () {
+        const json = pm.response.json();
+        pm.expect(json.response).to.have.property('seg-kpi-n');
+      });
+
+      // 7. Content-Type header is application/json
+      pm.test('Content-Type is application/json', function () {
+        pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');
+      });

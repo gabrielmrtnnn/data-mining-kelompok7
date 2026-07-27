@@ -1,0 +1,3 @@
+$kind: collection
+name: Dashboard KDD - Response Time Tests
+description: Response time tests for the KDD Bank Marketing Dashboard running locally at http://127.0.0.1:8050

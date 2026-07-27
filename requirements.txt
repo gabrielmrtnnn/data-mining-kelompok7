@@ -1,0 +1,10 @@
+dash>=2.17
+dash-bootstrap-components>=1.6
+pandas>=2.0
+numpy>=1.24
+plotly>=5.20
+mlxtend>=0.23
+scipy>=1.10
+ 
+# opsional, hanya perlu kalau USE_ELASTICSEARCH=true
+elasticsearch>=8.13

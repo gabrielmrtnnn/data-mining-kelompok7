@@ -1,0 +1,21 @@
+rank,pattern,prediction,support,confidence,lift
+1,"contact_cellular, duration_group_Dur_Long, loan_no",y_yes,0.0536,0.3471,2.9964
+2,"contact_cellular, default_no, duration_group_Dur_Long",y_yes,0.0597,0.334,2.855
+3,"contact_cellular, duration_group_Dur_Long",y_yes,0.0605,0.3331,2.8473
+4,duration_group_Dur_Long,y_yes,0.0543,0.2002,2.6729
+5,"default_no, duration_group_Dur_Long",y_yes,0.0533,0.1997,2.6669
+6,"default_no, duration_group_Dur_Long, loan_no",y_yes,0.0675,0.2961,2.531
+7,"duration_group_Dur_Long, loan_no",y_yes,0.0683,0.2956,2.5268
+8,"default_no, duration_group_Dur_Long, poutcome_unknown",y_yes,0.0533,0.2473,2.114
+9,"duration_group_Dur_Long, poutcome_unknown",y_yes,0.0543,0.2472,2.1132
+10,"contact_cellular, housing_no, loan_no",y_yes,0.0595,0.2143,1.8499
+1,"contact_unknown, default_no, housing_no",y_no,0.0516,0.6538,6.3908
+2,"contact_unknown, housing_no",y_no,0.0528,0.6514,6.3675
+3,"contact_unknown, housing_no, poutcome_unknown",y_no,0.0528,0.6568,6.1924
+4,"month_jun, poutcome_unknown",y_no,0.0516,0.4645,6.1536
+5,"default_no, month_jun, poutcome_unknown",y_no,0.0516,0.475,6.1276
+6,month_jun,y_no,0.0516,0.4366,5.8282
+7,"default_no, month_jun",y_no,0.0516,0.4459,5.7945
+8,"age_group_Age_41_to_60, contact_unknown",y_no,0.0515,0.3913,3.9102
+9,"age_group_Age_41_to_60, contact_unknown, default_no",y_no,0.0515,0.3983,3.8934
+10,"age_group_Age_41_to_60, contact_unknown, poutcome_unknown",y_no,0.0515,0.3934,3.7889

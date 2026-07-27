@@ -1,0 +1,138 @@
+/* ============================================================
+   custom.css — Palet & tipografi korporat untuk Dashboard KDD
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --brand-navy: #16324F;
+  --brand-navy-dark: #0E2338;
+  --brand-steel: #2E6E8E;
+  --brand-accent: #3E92B0;
+  --ink: #1F2A37;
+  --ink-muted: #5B6B7C;
+  --bg-app: #F4F6F9;
+  --bg-card: #FFFFFF;
+  --border-soft: #E3E8EE;
+  --success: #1E7A4C;
+  --success-bg: #E8F5EE;
+  --danger: #B23A2E;
+  --danger-bg: #FBEAE8;
+  --warning: #9A7B0A;
+  --warning-bg: #FBF3DA;
+  --info: #2E6E8E;
+  --info-bg: #EAF3F7;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg-app);
+  color: var(--ink);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', sans-serif;
+  color: var(--brand-navy-dark);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Navbar ---------- */
+.app-navbar {
+  background: linear-gradient(90deg, var(--brand-navy-dark) 0%, var(--brand-navy) 100%) !important;
+  border-bottom: 3px solid var(--brand-accent);
+}
+.app-navbar .navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Tabs ---------- */
+.nav-tabs {
+  border-bottom: 2px solid var(--border-soft);
+}
+.nav-tabs .nav-link {
+  color: var(--ink-muted);
+  font-weight: 600;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 0.75rem 1.25rem;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.nav-tabs .nav-link:hover {
+  color: var(--brand-steel);
+  border-color: var(--border-soft);
+}
+.nav-tabs .nav-link.active {
+  color: var(--brand-navy-dark) !important;
+  background-color: transparent !important;
+  border-bottom: 3px solid var(--brand-accent) !important;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  border: 1px solid var(--border-soft) !important;
+  border-radius: 10px;
+}
+.card.shadow-sm {
+  box-shadow: 0 1px 3px rgba(22, 50, 79, 0.06) !important;
+}
+
+/* ---------- Filter panel ---------- */
+.filter-panel {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-soft) !important;
+  border-radius: 10px;
+}
+.filter-panel-title {
+  color: var(--brand-navy-dark);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+/* ---------- KPI cards ---------- */
+.kpi-card .kpi-label {
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.kpi-card .kpi-value {
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+}
+.kpi-card .kpi-sub {
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+
+/* ---------- Badges (muted, enterprise tone) ---------- */
+.badge-positive { background-color: var(--success-bg) !important; color: var(--success) !important; font-weight: 600; }
+.badge-negative { background-color: var(--danger-bg) !important; color: var(--danger) !important; font-weight: 600; }
+.badge-neutral  { background-color: #EEF1F5 !important; color: var(--ink-muted) !important; font-weight: 600; }
+
+/* ---------- Alerts (muted) ---------- */
+.alert-info { background-color: var(--info-bg) !important; border-color: var(--info-bg) !important; color: var(--brand-navy-dark) !important; }
+.alert-success { background-color: var(--success-bg) !important; border-color: var(--success-bg) !important; color: var(--success) !important; }
+.alert-warning { background-color: var(--warning-bg) !important; border-color: var(--warning-bg) !important; color: var(--warning) !important; }
+.alert-secondary { background-color: #EEF1F5 !important; border-color: #EEF1F5 !important; color: var(--ink-muted) !important; }
+
+/* ---------- Section title ---------- */
+.section-title {
+  color: var(--brand-navy-dark);
+  font-weight: 700;
+  border-left: 4px solid var(--brand-accent);
+  padding-left: 0.65rem;
+}
+
+/* ---------- Rule / anomaly cards ---------- */
+.rule-card-positive { border-left: 4px solid var(--success) !important; }
+.rule-card-negative { border-left: 4px solid var(--danger) !important; }
+
+/* ---------- Footer ---------- */
+.app-footer {
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}
