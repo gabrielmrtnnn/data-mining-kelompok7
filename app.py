@@ -731,4 +731,4 @@ _default_key = _hkey([AGE_MIN, AGE_MAX], [BAL_MIN, BAL_MAX], None, None, None, "
 _segmentation_core(_default_key)  # warm-up: request pertama dengan filter default jadi instan
 
 if __name__ == "__main__":
-    app.run(debug=False, host="127.0.0.1", port=8050)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8050)), debug=False)

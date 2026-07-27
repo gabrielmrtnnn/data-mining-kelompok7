@@ -5,6 +5,7 @@ numpy>=1.24
 plotly>=5.20
 mlxtend>=0.23
 scipy>=1.10
+gunicorn
  
 # opsional, hanya perlu kalau USE_ELASTICSEARCH=true
 elasticsearch>=8.13
